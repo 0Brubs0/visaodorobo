@@ -61,31 +61,10 @@ def display_lines(image, lines):
     line_image = np.zeros_like(image)
     if lines is not None:
         for line in lines:
-            # Garante que está em formato (4,)
-            line = np.array(line).reshape(-1)
-            if line.shape[0] != 4:
-                continue
-
-            # Extrai e converte em escalares float → int
-            try:
-                x1, y1, x2, y2 = map(float, line)
-                if not all(map(np.isfinite, [x1, y1, x2, y2])):
-                    continue
-                cv2.line(
-                    line_image,
-                    (int(round(x1)), int(round(y1))),
-                    (int(round(x2)), int(round(y2))),
-                    (255, 0, 0),
-                    10,
-                )
-            except Exception as e:
-                print(f"[WARN] Linha ignorada (erro ao desenhar): {e}")
-                continue
+            x1, y1, x2, y2  = line.reshape(4)
+            cv2.line(line_image, (x1, y1), (x2, y2), (255, 0, 0), 10)
     return line_image
 
-
-
-          
 def region_of_interest(image):
     height = image.shape[0]
     polygons = np.array([[(-350,650), (820,650), (550, 400)]])
